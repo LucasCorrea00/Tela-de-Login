@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="index.css">
+  <title>Lucasntc OFICIAL</title>
+</head>
+<body>
+    <section>
+        <div class="form-box">
+            <div class="form-value">
+                <form id="loginForm">
+                    <div class="language-switcher">
+                        <a href="#" id="lang-pt">Português</a> | <a href="#" id="lang-en">English</a>
+                    </div>
+                    
+                    <h2 data-translate="welcome_title">Seja Bem Vindo</h2>
+                    <div class="inputbox">
+                        <ion-icon name="mail-outline"></ion-icon>
+                        <input type="email" id="email" required>
+                        <label for="email" data-translate="email_label">Email</label>
+                    </div>
+                    <div class="inputbox">
+                        <ion-icon name="lock-closed-outline"></ion-icon>
+                        <input type="password" id="senha" required>
+                        <label for="senha" data-translate="password_label">Senha</label>
+                    </div>
+                    <div class="forget">
+                        <label data-translate="remember_me_label"><input type="checkbox">Lembrar</label>
+                        <a href="recuperar-senha.html" data-translate="forgot_password_link">Minha Senha</a>
+                    </div>
+                    <button type="submit" data-translate="login_button">Entrar</button>
+                    <div class="register">
+                        <p>
+                            <span data-translate="no_account_text">Não tem uma conta?</span>
+                            <a href="registrar.html" data-translate="register_link">Registre-se</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        
+        const translations = {
+            pt: {
+                welcome_title: "Seja Bem Vindo",
+                email_label: "Email",
+                password_label: "Senha",
+                remember_me_label: "Lembrar",
+                forgot_password_link: "Minha Senha",
+                login_button: "Entrar",
+                no_account_text: "Não tem uma conta?",
+                register_link: "Registre-se",
+                login_success_alert: "Login bem-sucedido!",
+                login_error_alert: 'Email ou senha incorretos. Tente usar "usuario@email.com" e "12345".'
+            },
+            en: {
+                welcome_title: "Welcome",
+                email_label: "Email",
+                password_label: "Password",
+                remember_me_label: "Remember me",
+                forgot_password_link: "Forgot Password",
+                login_button: "Login",
+                no_account_text: "Don't have an account?",
+                register_link: "Register",
+                login_success_alert: "Login successful!",
+                login_error_alert: 'Incorrect email or password. Try using "usuario@email.com" and "12345".'
+            }
+        };
+
+        const setLanguage = (language) => {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                element.textContent = translations[language][key];
+            });
+            document.documentElement.lang = language;
+            localStorage.setItem('language', language);
+        };
+
+        document.getElementById('lang-pt').addEventListener('click', (e) => {
+            e.preventDefault();
+            setLanguage('pt');
+        });
+
+        document.getElementById('lang-en').addEventListener('click', (e) => {
+            e.preventDefault();
+            setLanguage('en');
+        });
+
+        
+        const initialLanguage = localStorage.getItem('language') || 'pt';
+        setLanguage(initialLanguage);
+
+        
+        const form = document.getElementById('loginForm');
+        form.addEventListener('submit', function(event) {
+            event.preventDefault();
+            const email = document.getElementById('email').value;
+            const senha = document.getElementById('senha').value;
+            const currentLang = localStorage.getItem('language') || 'pt';
+
+            if (email === "usuario@email.com" && senha === "12345") {
+                alert(translations[currentLang].login_success_alert);
+            } else {
+                alert(translations[currentLang].login_error_alert);
+            }
+        });
+    </script>
+</body>
+</html>

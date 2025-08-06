@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <link rel="stylesheet" href="index.css">
+    <title>Recuperar Senha</title>
+</head>
+<body>
+    <section>
+        <div class="form-box">
+            <div class="form-value">
+                <form action="">
+                    <div class="language-switcher">
+                        <a href="#" id="lang-pt">Português</a> | <a href="#" id="lang-en">English</a>
+                    </div>
+                
+                    <h2 data-translate="recover_password_title">Recuperar Senha</h2>
+                    <p style="color: #fff; text-align: center; margin-bottom: 20px;" data-translate="recover_instructions">
+                        Insira seu email para receber as instruções.
+                    </p>
+                    <div class="inputbox">
+                        <ion-icon name="mail-outline"></ion-icon>
+                        <input type="email" id="email-recuperacao" required>
+                        <label for="email-recuperacao" data-translate="email_label">Email</label>
+                    </div>
+                    <button data-translate="send_button">Enviar</button>
+                    <div class="register">
+                        <p>
+                            <span data-translate="remembered_password_text">Lembrou a senha?</span>
+                            <a href="index.html" data-translate="back_to_login_link">Voltar para Login</a>
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </section>
+    
+    <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+    <script>
+        
+        const translations = {
+            pt: {
+                recover_password_title: "Recuperar Senha",
+                recover_instructions: "Insira seu email para receber as instruções.",
+                email_label: "Email",
+                send_button: "Enviar",
+                remembered_password_text: "Lembrou a senha?",
+                back_to_login_link: "Voltar para Login"
+            },
+            en: {
+                recover_password_title: "Recover Password",
+                recover_instructions: "Enter your email to receive instructions.",
+                email_label: "Email",
+                send_button: "Send",
+                remembered_password_text: "Remembered your password?",
+                back_to_login_link: "Back to Login"
+            }
+        };
+
+        const setLanguage = (language) => {
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                element.textContent = translations[language][key];
+            });
+            document.documentElement.lang = language;
+            localStorage.setItem('language', language);
+        };
+
+        document.getElementById('lang-pt').addEventListener('click', (e) => {
+            e.preventDefault();
+            setLanguage('pt');
+        });
+
+        document.getElementById('lang-en').addEventListener('click', (e) => {
+            e.preventDefault();
+            setLanguage('en');
+        });
+
+        const initialLanguage = localStorage.getItem('language') || 'pt';
+        setLanguage(initialLanguage);
+    </script>
+</body>
+</html>
